@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCHAT Account & Data Manager</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #0f1115; color: #f1f5f9; padding: 20px; }
+    h1 { margin: 0 0 16px; font-size: 22px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+    input, select, textarea, button {
+      background: #1b1f27; color: #f1f5f9; border: 1px solid #2e3545;
+      border-radius: 8px; padding: 8px 12px; font-size: 14px;
+    }
+    button { cursor: pointer; background: #2563eb; border-color: #2563eb; font-weight: 600; }
+    button:hover { opacity: 0.9; }
+    button.danger { background: #dc2626; border-color: #dc2626; }
+    button.secondary { background: #334155; border-color: #334155; }
+    .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; }
+    @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: #161920; border: 1px solid #262c3a; border-radius: 10px; padding: 14px; }
+    .item {
+      border: 1px solid #262c3a; border-radius: 8px; padding: 10px;
+      margin-bottom: 10px; background: #11141a;
+    }
+    .item-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .key { font-weight: 700; color: #93c5fd; word-break: break-all; }
+    .actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    textarea { width: 100%; min-height: 260px; font-family: monospace; font-size: 13px; }
+    .status { font-size: 13px; color: #86efac; margin-bottom: 12px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <h1>TCHAT Account, Chat & Database Manager</h1>
+  <div class="status" id="status">Ready</div>
+
+  <div class="bar">
+    <select id="sourceSelect">
+      <option value="auth:users">dbAuth -> users (Firestore)</option>
+      <option value="app:users">dbApp -> users (Firestore)</option>
+      <option value="app:posts">dbApp -> posts (Firestore)</option>
+      <option value="chat:chats">dbChat -> chats (Realtime DB)</option>
+      <option value="chat:messages">dbChat -> messages (Realtime DB)</option>
+      <option value="chat:users">dbChat -> users (Realtime DB)</option>
+      <option value="custom">Custom Path</option>
+    </select>
+
+    <select id="dbSelect" style="display:none;">
+      <option value="auth">dbAuth (Firestore)</option>
+      <option value="app">dbApp (Firestore)</option>
+      <option value="chat">dbChat (Realtime DB)</option>
+    </select>
+
+    <input type="text" id="pathInput" value="users" placeholder="Collection or RTDB path (e.g. users or chats)" />
+    <input type="text" id="searchInput" placeholder="Filter by ID or text..." />
+    <button id="loadBtn">Load Data</button>
+    <button id="newBtn" class="secondary">+ New Record</button>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h3>Records (<span id="count">0</span>)</h3>
+      <div id="list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Edit Record (JSON)</h3>
+      <div class="bar">
+        <input type="text" id="docIdInput" placeholder="Document ID / RTDB Key" style="flex:1;" />
+        <button id="saveBtn">Save / Update</button>
+        <button id="deleteSelectedBtn" class="danger">Delete</button>
+      </div>
+      <textarea id="jsonEditor" placeholder='{"name": "User Name"}'></textarea>
+    </div>
+  </div>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
